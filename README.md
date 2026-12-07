@@ -10,7 +10,7 @@ SCPN MIF Plasma Jet Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN MIF Plasma Jet Core — A Liner Made Of Jets">
+       alt="Diffuse plasma plumes meet at a common observation boundary.">
 </div>
 
 # SCPN MIF Plasma Jet Core
@@ -23,6 +23,7 @@ SCPN MIF Plasma Jet Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20MIF%20Plasma%20Jet%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for plasma-jet magneto-inertial fusion
 (PJMIF-class) systems within the SCPN Reactor Systems Research Group. This
@@ -95,6 +96,65 @@ artefact, and no parameter set describes or validates any real machine. Gun-coun
 configuration facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-mif-plasma-jet-core @ git+https://github.com/anulum/scpn-mif-plasma-jet-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-mif-plasma-jet-core.git
+cd scpn-mif-plasma-jet-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic plasma-jet configuration and evaluate the level-0
+spherical density gain of the merged liner at a radial convergence of 10.
+The parameter set describes no real machine; the registry pin is the one
+this repository binds to.
+
+```python
+from scpn_mif_plasma_jet_core import configuration_from_record
+from scpn_mif_plasma_jet_core.physics import spherical_density_gain
+
+record = {
+    "identifier": "plasma_jet_mif",
+    "jets": {"jet_count": 36, "jet_mass_mg": 2.0, "jet_velocity_km_s": 50.0},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+print(configuration.digest_sha256())
+gain = spherical_density_gain(convergence_ratio=10.0)
+print(f"density gain {gain:.0f} at convergence 10")
+```
+
+It prints the configuration digest and the density gain:
+
+```text
+b3cfb5fb69d85be4459d53e2998e111a06250d653d7753d72ae551c94a8ea288
+density gain 1000 at convergence 10
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -132,8 +192,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

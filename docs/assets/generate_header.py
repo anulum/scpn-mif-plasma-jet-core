@@ -6,23 +6,23 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN MIF Plasma Jet Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the spherically convergent jet array, the
-array-size gate the configuration model checks, and the merge-to-liner
-sequence. The jet counts drawn are the repository's own constants: the
-hard minimum of two guns and the declared convergent array size. The
-right-hand text panel states only facts backed by the repository
-itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the array-size gate the configuration model checks
+and the merge-to-liner sequence. The jet counts drawn are the
+repository's own constants: the hard minimum of two guns and the
+declared convergent array size. The right-hand text panel states only
+facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the convergent jet array assembling its liner
-  around the target (used by ``README.md``).
 - ``repo_header_array_gate.png`` — two, twelve and thirty jets against
   the array gate.
 - ``repo_header_merge_sequence.png`` — launch, merge and implode.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -247,73 +247,6 @@ def _jet(
     )
 
 
-def generate_jet_array() -> None:
-    """Generate ``repo_header.png``: the convergent jet array."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(-2.9, 2.9)
-    ax.set_ylim(-1.45, 1.45)
-    ax.set_aspect("equal")
-
-    _core_glow(ax, 0.0, 0.0, 0.26, 0.9)
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    ax.plot(
-        0.24 * np.cos(theta),
-        0.24 * np.sin(theta),
-        color=CYAN,
-        lw=1.6,
-        alpha=0.95,
-    )
-
-    ax.plot(
-        0.72 * np.cos(theta),
-        0.72 * np.sin(theta),
-        color=PROBE,
-        lw=1.2,
-        alpha=0.5,
-        ls=(0, (4, 3)),
-    )
-    ax.text(
-        0.0,
-        0.86,
-        "merged plasma liner",
-        color=PROBE,
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-
-    for index in range(SPHERICAL_ARRAY_MIN_JETS):
-        angle = 2.0 * np.pi * index / SPHERICAL_ARRAY_MIN_JETS
-        gun_radius = 1.0 / np.sqrt(
-            (np.cos(angle) / 2.72) ** 2 + (np.sin(angle) / 1.32) ** 2
-        )
-        _jet(ax, 0.0, 0.0, angle, gun_radius, 0.80, alpha=0.85)
-
-    ax.text(
-        -2.62,
-        1.24,
-        f"{SPHERICAL_ARRAY_MIN_JETS} convergent guns",
-        color=CYAN,
-        fontsize=8.5,
-        fontfamily="monospace",
-        alpha=0.95,
-    )
-    ax.text(
-        2.35,
-        -1.26,
-        "standoff drive · no solid liner",
-        color="#445566",
-        fontsize=7.5,
-        fontfamily="monospace",
-        ha="right",
-    )
-    _text_panel(fig, "A Liner Made Of Jets")
-    _save(fig, plt, "repo_header.png")
-
-
 def generate_array_gate() -> None:
     """Generate ``repo_header_array_gate.png``: the array-size gate."""
     plt = _pyplot()
@@ -506,6 +439,5 @@ def generate_merge_sequence() -> None:
 
 
 if __name__ == "__main__":
-    generate_jet_array()
     generate_array_gate()
     generate_merge_sequence()
