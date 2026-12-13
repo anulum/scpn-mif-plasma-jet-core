@@ -18,7 +18,7 @@ configuration carries the jet mass in milligrams and the jet speed in
 kilometres per second):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/array.py` | jet and array mass and kinetic energy, jet half-angle `arcsin(r_jet / R)`, spherical coverage `N (1 - cos theta) / 2`, ram pressure `rho v^2`, the launch-shell density | `* /`, the constant `pi`, a square through the platform `pow`, the platform `asin` and `cos` |
 | `physics/convergence.py` | spherical density gain `(r_0 / r)^3`, adiabatic temperature gain `(r_0 / r)^(3 (gamma - 1))` | `* /`, **one real power** |
 | `physics/level0.py` | the composed record with canonical bytes and SHA-256 digest | composition, JSON serialisation |
@@ -53,14 +53,14 @@ and 2000 records, 3 warm-up passes, 20 timed passes.
 ### `closed_forms` (half-angle, coverage, ram pressure, density and temperature gains per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 3.295 | 3.870 | 4.395 | 3.224 | 303506 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 66.734 | 92.192 | 96.254 | 64.520 | 14985 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
