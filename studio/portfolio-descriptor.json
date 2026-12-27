@@ -61,7 +61,7 @@
     "manifest_path": "reactor-domain.json",
     "manifest_schema": "scpn.reactor-domain.v1",
     "manifest_schema_version": "1.0.0",
-    "manifest_sha256": "0c911d6e8961d072f5b730aa3e495df59ddca02200953a133884c7a3f0f78690",
+    "manifest_sha256": "a0f971ea01e1ad1a409fa2ff3a6af694c67b205663d7801e5e00fa76663c6e04",
     "repository": "SCPN-MIF-PLASMA-JET-CORE"
   },
   "spo_registry": {
