@@ -249,6 +249,10 @@ What is exercised, all under the 100 % statement-and-branch coverage gate:
 - Canonical serialisation, digest identity and stability, digest movement
   when the convergence moves, and the two halves of the record agreeing on
   where the implosion starts.
+- **Reference values**: `tools/make_physics_reference.py` evaluates the
+  equations a second time with sixty decimal digits and imports nothing of
+  the package. `tests/test_physics_reference.py` reads the table and
+  allows sixteen units in the last place.
 
 Anchoring — three printed numbers that check one another:
 

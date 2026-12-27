@@ -68,7 +68,11 @@ SURFACES: tuple[Surface, ...] = (
         ("fuzz/*.py", "fuzz/seeds/*.json", "fuzz/seeds/*.json.license"),
         ("ruff", "mypy", "pytest", "atheris", "reuse"),
     ),
-    Surface("tests", ("tests/*.py", "tests/data/*.json"), ("ruff", "mypy", "pytest")),
+    Surface(
+        "tests",
+        ("tests/*.py", "tests/data/*.json", "tests/data/*.txt"),
+        ("ruff", "mypy", "pytest"),
+    ),
     Surface("pytest-config", ("conftest.py",), ("ruff", "mypy")),
     Surface("benchmarks", ("benchmarks/*.py",), ("ruff", "mypy")),
     Surface(
