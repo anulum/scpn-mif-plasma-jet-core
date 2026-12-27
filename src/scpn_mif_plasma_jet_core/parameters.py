@@ -139,5 +139,10 @@ class JetArray:
         -------
         float
             ``E = n m v^2 / 2`` in kilojoules.
+
+        Examples
+        --------
+        >>> print(f"{JetArray(36, 2.0, 50.0).total_kinetic_energy_kj():.1f} kJ")
+        90.0 kJ
         """
         return self.jet_count * self.jet_kinetic_energy_kj()

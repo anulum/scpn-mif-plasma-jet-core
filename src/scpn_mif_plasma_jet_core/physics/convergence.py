@@ -90,6 +90,11 @@ def spherical_density_gain(convergence_ratio: float) -> float:
     ------
     DeviceConfigurationError
         If the ratio is not strictly greater than one.
+
+    Examples
+    --------
+    >>> spherical_density_gain(10.0)
+    1000.0
     """
     ratio = require_convergence_ratio(convergence_ratio)
     return ratio * ratio * ratio
@@ -121,6 +126,11 @@ def adiabatic_temperature_gain(
         If the ratio or the index falls outside its bound, or if the
         power leaves the kernel's admissible range; the kernel's refusal
         is re-raised under the device error type with its message.
+
+    Examples
+    --------
+    >>> print(f"{adiabatic_temperature_gain(10.0, 5.0 / 3.0):.0f}")
+    100
     """
     ratio = require_convergence_ratio(convergence_ratio)
     index = require_positive("adiabatic_index", adiabatic_index)
