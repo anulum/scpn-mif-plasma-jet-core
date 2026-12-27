@@ -146,8 +146,10 @@ def solid_angle_coverage(
     ----------
     jet_count
         Number of jets; at least one.
-    jet_radius_m, launch_radius_m
-        Jet radius and launch radius.
+    jet_radius_m
+        Jet radius, in metres.
+    launch_radius_m
+        Launch radius, in metres.
 
     Returns
     -------

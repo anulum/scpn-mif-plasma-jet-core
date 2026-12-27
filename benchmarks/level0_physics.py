@@ -42,15 +42,12 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_mif_plasma_jet_core.configuration import (  # noqa: E402
+from scpn_mif_plasma_jet_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_mif_plasma_jet_core.parameters import JetArray  # noqa: E402
-from scpn_mif_plasma_jet_core.physics import (  # noqa: E402
+from scpn_mif_plasma_jet_core.parameters import JetArray
+from scpn_mif_plasma_jet_core.physics import (
     ArrayInputs,
     adiabatic_temperature_gain,
     jet_half_angle_rad,
@@ -59,6 +56,8 @@ from scpn_mif_plasma_jet_core.physics import (  # noqa: E402
     solid_angle_coverage,
     spherical_density_gain,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-mif-plasma-jet-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -226,7 +225,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,
