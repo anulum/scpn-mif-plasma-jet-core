@@ -73,6 +73,9 @@ SURFACES: tuple[Surface, ...] = (
         ("tests/*.py", "tests/data/*.json", "tests/data/*.txt"),
         ("ruff", "mypy", "pytest"),
     ),
+    Surface(
+        "equivalent-mutants", ("tests/equivalent_mutants.txt",), ("mutmut", "reuse")
+    ),
     Surface("pytest-config", ("conftest.py",), ("ruff", "mypy")),
     Surface("benchmarks", ("benchmarks/*.py",), ("ruff", "mypy")),
     Surface(

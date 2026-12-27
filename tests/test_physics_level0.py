@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 
 import pytest
 from physics_fixtures import (
@@ -110,7 +111,7 @@ def test_the_digest_is_stable_and_moves_with_the_convergence() -> None:
 
 def test_a_convergence_that_does_not_compress_is_refused() -> None:
     """The composed record applies the ratio contract before building."""
-    with pytest.raises(DeviceConfigurationError, match="convergence_ratio"):
+    with pytest.raises(DeviceConfigurationError, match=r"^convergence_ratio: "):
         level0_physics(reference_configuration(), reference_inputs(), 1.0)
 
 
@@ -121,3 +122,17 @@ def test_the_anchor_record_carries_the_printed_array() -> None:
     printed = ANCHOR_TOTAL_KINETIC_ENERGY_KJ * 1.0e3
     got = record["array"]["total_kinetic_energy_j"]
     assert abs(got - printed) / printed < ANCHOR_ENERGY_TOLERANCE
+
+
+def test_the_declared_adiabatic_index_reaches_the_compression() -> None:
+    """Another index than that of a monatomic gas changes the reported heating."""
+    record = level0_physics(reference_configuration(), reference_inputs(), 10.0, 1.4)
+    assert record.stagnation.adiabatic_index == 1.4
+
+
+def test_a_record_with_an_infinite_value_has_no_canonical_bytes() -> None:
+    """A compression whose density overflows is reported, never written as JSON."""
+    record = level0_physics(reference_configuration(), reference_inputs(), 1.0e120)
+    assert record.stagnation.density_gain == math.inf
+    with pytest.raises(ValueError, match="Out of range float values"):
+        record.canonical_bytes()

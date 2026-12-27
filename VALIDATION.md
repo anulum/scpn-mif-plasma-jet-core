@@ -145,6 +145,7 @@ verifies locally and in hosted CI.
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
 | `compatibility.yml` | tests on Linux ARM64 and on the coming CPython |
 | `canary.yml` | weekly tests with the dependencies resolved to their lowest and newest versions |
+| `mutation.yml` | every changed operation, limit and message of the level-0 physics makes a test fail |
 | `fuzz.yml` | changed documents fed to the three public parsers for a minute, and for half an hour every week |
 | `pre-commit.yml` | exact pre-commit parity |
 | `codeql.yml` | Python code scanning |
@@ -321,7 +322,11 @@ What is exercised, all under the 100 % statement-and-branch coverage gate:
 - **Reference values**: `tools/make_physics_reference.py` evaluates the
   equations a second time with sixty decimal digits and imports nothing of
   the package. `tests/test_physics_reference.py` reads the table and
-  allows sixteen units in the last place.
+  allows sixteen units in the last place. Mutation tests change every
+  operation of the Python formulas; `mutation.yml` fails when a change
+  passes the tests. Changes that behave like the original are listed with
+  their reason in
+  [`tests/equivalent_mutants.txt`](tests/equivalent_mutants.txt).
 
 Anchoring — three printed numbers that check one another:
 

@@ -47,7 +47,7 @@ def test_the_half_angle_is_the_closed_form() -> None:
 
 def test_a_jet_that_does_not_fit_on_its_launch_sphere_is_refused() -> None:
     """A jet as wide as the sphere it starts from is not an arrangement."""
-    with pytest.raises(DeviceConfigurationError, match="jet_radius_m"):
+    with pytest.raises(DeviceConfigurationError, match=r"^jet_radius_m: "):
         jet_half_angle_rad(0.6, 0.6)
 
 
@@ -64,7 +64,7 @@ def test_the_half_angle_refuses_each_argument_by_name(
     jet: float, launch: float, field_name: str
 ) -> None:
     """Each refusal names the field that is wrong."""
-    with pytest.raises(DeviceConfigurationError, match=field_name):
+    with pytest.raises(DeviceConfigurationError, match=f"^{field_name}: "):
         jet_half_angle_rad(jet, launch)
 
 
@@ -80,17 +80,23 @@ def test_more_jets_cover_more_and_a_wider_jet_covers_more() -> None:
     assert solid_angle_coverage(30, 0.10, 0.6) > solid_angle_coverage(30, 0.05, 0.6)
 
 
+def test_one_jet_is_an_array_and_covers_its_own_cap() -> None:
+    """The smallest count that is accepted is one."""
+    theta = math.asin(0.05 / 0.6)
+    assert solid_angle_coverage(1, 0.05, 0.6) == (1.0 - math.cos(theta)) / 2.0
+
+
 @pytest.mark.parametrize("count", [0, -1])
 def test_an_array_of_no_jets_is_refused(count: int) -> None:
     """A liner needs at least one jet to be formed from."""
-    with pytest.raises(DeviceConfigurationError, match="jet_count"):
+    with pytest.raises(DeviceConfigurationError, match=r"^jet_count: "):
         solid_angle_coverage(count, 0.05, 0.6)
 
 
 def test_a_boolean_jet_count_is_refused() -> None:
     """A boolean is not a count, even though Python says it is an int."""
     boolean_count: int = True
-    with pytest.raises(DeviceConfigurationError, match="jet_count"):
+    with pytest.raises(DeviceConfigurationError, match=r"^jet_count: "):
         solid_angle_coverage(boolean_count, 0.05, 0.6)
 
 
@@ -111,7 +117,7 @@ def test_the_ram_pressure_refuses_each_argument_by_name(
     density: float, speed: float, field_name: str
 ) -> None:
     """Each refusal names the field that is wrong."""
-    with pytest.raises(DeviceConfigurationError, match=field_name):
+    with pytest.raises(DeviceConfigurationError, match=f"^{field_name}: "):
         ram_pressure_pa(density, speed)
 
 
@@ -121,13 +127,14 @@ def test_the_ram_pressure_refuses_each_argument_by_name(
         (0.0, 0.6, "jet_radius_m"),
         (0.05, 0.0, "launch_radius_m"),
         (0.7, 0.6, "jet_radius_m"),
+        (0.6, 0.6, "jet_radius_m"),
     ],
 )
 def test_the_declared_inputs_refuse_each_field_by_name(
     jet: float, launch: float, field_name: str
 ) -> None:
     """A declared input outside its domain is refused."""
-    with pytest.raises(DeviceConfigurationError, match=field_name):
+    with pytest.raises(DeviceConfigurationError, match=f"^{field_name}: "):
         ArrayInputs(jet_radius_m=jet, launch_radius_m=launch)
 
 

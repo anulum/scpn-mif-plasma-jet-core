@@ -74,14 +74,14 @@ def test_every_relation_refuses_a_ratio_that_does_not_converge(ratio: float) -> 
         lambda: adiabatic_temperature_gain(ratio),
     )
     for call in calls:
-        with pytest.raises(DeviceConfigurationError, match="convergence_ratio"):
+        with pytest.raises(DeviceConfigurationError, match=r"^convergence_ratio: "):
             call()
 
 
 @pytest.mark.parametrize("index", [1.0, 0.5, 0.0, math.nan])
 def test_an_index_that_does_not_heat_is_refused(index: float) -> None:
     """At gamma of one or below, an adiabatic compression does not raise T."""
-    with pytest.raises(DeviceConfigurationError, match="adiabatic_index"):
+    with pytest.raises(DeviceConfigurationError, match=r"^adiabatic_index: "):
         adiabatic_temperature_gain(10.0, index)
 
 
@@ -113,7 +113,7 @@ def test_the_state_refuses_each_argument_by_name(
     radius: float, density: float, field_name: str
 ) -> None:
     """Each refusal names the field that is wrong."""
-    with pytest.raises(DeviceConfigurationError, match=field_name):
+    with pytest.raises(DeviceConfigurationError, match=f"^{field_name}: "):
         stagnation_state(radius, density, 10.0)
 
 

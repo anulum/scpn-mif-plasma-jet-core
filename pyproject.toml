@@ -50,6 +50,7 @@ dev = [
     "import-linter==2.18",
     "mkdocs-material==9.8.3",
     "mkdocs==1.6.1",
+    "mutmut==3.10.0",
     "mypy==2.5.0",
     "pre-commit==4.7.0",
     "pydoclint==0.12.1",
@@ -379,6 +380,21 @@ skip-checking-raises = true
 testpaths = ["tests", "src", "docs/tutorials"]
 addopts = "-q --strict-markers --doctest-modules --doctest-glob=docs/tutorials/*.md"
 filterwarnings = ["error"]
+
+# Every change of an operation, a limit or a message below must make a test
+# fail.
+[tool.mutmut]
+source_paths = ["src/"]
+only_mutate = ["src/scpn_mif_plasma_jet_core/physics/*"]
+also_copy = ["conftest.py", "tools"]
+timeout_constant = 40.0 # ends a change that hangs after ten minutes, never a slow machine
+pytest_add_cli_args = ["-p", "no:cacheprovider", "-p", "no:randomly"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_physics_array.py",
+    "tests/test_physics_convergence.py",
+    "tests/test_physics_level0.py",
+    "tests/test_physics_reference.py",
+]
 
 [tool.coverage.run]
 branch = true
