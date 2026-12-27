@@ -81,6 +81,7 @@ REQUIRED_PATHS = (
     "src/scpn_mif_plasma_jet_core/physics/level0.py",
     "studio/portfolio-descriptor.json",
     "studio/portfolio-descriptor.schema.json",
+    "tools/data/spo-registry-release.json",
     "tools/preflight.py",
 )
 
