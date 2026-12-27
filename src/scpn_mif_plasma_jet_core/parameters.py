@@ -44,11 +44,39 @@ def require_finite(name: str, value: float) -> float:
     Raises
     ------
     DeviceConfigurationError
-        If ``value`` is NaN or infinite; non-finite input is rejected,
-        never clamped.
+        If ``value`` is a truth value, NaN or infinite; such input is
+        rejected, never converted or clamped.
     """
+    if isinstance(value, bool):
+        raise DeviceConfigurationError(f"{name}: must be a number, got {value!r}")
     if not math.isfinite(value):
         raise DeviceConfigurationError(f"{name}: must be finite, got {value!r}")
+    return value
+
+
+def require_integer(name: str, value: int) -> int:
+    """Return ``value`` when it is a whole number.
+
+    Parameters
+    ----------
+    name
+        Field name reported in the rejection message.
+    value
+        Value under validation.
+
+    Returns
+    -------
+    int
+        The validated value.
+
+    Raises
+    ------
+    DeviceConfigurationError
+        If ``value`` is a truth value or no integer; it is rejected, never
+        rounded.
+    """
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise DeviceConfigurationError(f"{name}: must be an integer, got {value!r}")
     return value
 
 
@@ -113,6 +141,7 @@ class JetArray:
             If the count is below two or a parameter violates its
             bound.
         """
+        require_integer("jet_count", self.jet_count)
         if self.jet_count < MIN_JET_COUNT:
             raise DeviceConfigurationError(
                 f"jet_count: must be at least {MIN_JET_COUNT}, got {self.jet_count!r}"

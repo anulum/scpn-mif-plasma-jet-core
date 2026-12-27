@@ -204,7 +204,9 @@ class DeviceConfiguration:
         return hashlib.sha256(self.canonical_bytes()).hexdigest()
 
 
-def _require_mapping(record: dict[str, Any], field: str) -> dict[str, Any]:
+def _require_mapping(
+    record: dict[str, Any], field: str, known: frozenset[str]
+) -> dict[str, Any]:
     """Return one required mapping field of a record.
 
     Parameters
@@ -213,6 +215,8 @@ def _require_mapping(record: dict[str, Any], field: str) -> dict[str, Any]:
         Parent mapping under inspection.
     field
         Key that must hold a mapping.
+    known
+        Exactly the members that the mapping may carry.
 
     Returns
     -------
@@ -222,11 +226,15 @@ def _require_mapping(record: dict[str, Any], field: str) -> dict[str, Any]:
     Raises
     ------
     DeviceConfigurationError
-        If the field is missing or not a mapping.
+        If the field is missing, is not a mapping or carries an unknown
+        member.
     """
     value = record.get(field)
     if not isinstance(value, dict):
         raise DeviceConfigurationError(f"{field}: must be an object")
+    unknown = sorted(set(value) - known)
+    if unknown:
+        raise DeviceConfigurationError(f"{field}: unknown fields {unknown!r}")
     return value
 
 
@@ -339,8 +347,12 @@ def configuration_from_record(record: Any) -> DeviceConfiguration:
     unknown = sorted(set(record) - known)
     if unknown:
         raise DeviceConfigurationError(f"record: unknown fields {unknown!r}")
-    jets = _require_mapping(record, "jets")
-    registry = _require_mapping(record, "registry")
+    jets = _require_mapping(
+        record, "jets", frozenset({"jet_count", "jet_mass_mg", "jet_velocity_km_s"})
+    )
+    registry = _require_mapping(
+        record, "registry", frozenset({"version", "digest_sha256"})
+    )
     return DeviceConfiguration(
         identifier=_string(record, "identifier"),
         jets=JetArray(

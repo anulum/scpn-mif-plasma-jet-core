@@ -15,7 +15,7 @@ any real machine.
 from __future__ import annotations
 
 import math
-from typing import Any
+from typing import Any, cast
 
 import pytest
 
@@ -23,6 +23,7 @@ from scpn_mif_plasma_jet_core.errors import DeviceConfigurationError
 from scpn_mif_plasma_jet_core.parameters import (
     JetArray,
     require_finite,
+    require_integer,
     require_positive,
 )
 
@@ -83,3 +84,21 @@ def test_invalid_array_is_rejected(overrides: dict[str, Any], fragment: str) -> 
 def test_two_jets_are_representable() -> None:
     """The minimum multi-jet array constructs."""
     assert synthetic_array(jet_count=2).jet_count == 2
+
+
+def test_a_truth_value_is_no_real_parameter() -> None:
+    """The finite guard refuses it in its own words and never converts it."""
+    for value in (True, False):
+        with pytest.raises(
+            DeviceConfigurationError, match=rf"^x: must be a number, got {value}$"
+        ):
+            require_finite("x", value)
+
+
+def test_a_count_is_a_whole_number() -> None:
+    """The integer guard returns the value and refuses everything else."""
+    assert require_integer("x", 3) == 3
+    for value in (True, False, 3.0, 2.5, "3", None):
+        with pytest.raises(DeviceConfigurationError) as refusal:
+            require_integer("x", cast("int", value))
+        assert str(refusal.value) == f"x: must be an integer, got {value!r}"
